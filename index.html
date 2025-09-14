@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>MISSÃO ÀFRICA</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial; }
+    body { background: #f0f0f0; padding: 20px; }
+    header { background: #222; color: white; padding: 15px; text-align: center; font-size: 24px; }
+
+    nav { margin: 20px 0; text-align: center; }
+    nav button {
+      margin: 5px; padding: 10px 20px; background: #444; color: white;
+      border: none; border-radius: 4px; cursor: pointer;
+    }
+
+    .slideshow-container { margin-top: 30px; }
+    .slide { display: none; position: relative; }
+    .imgSlide { width: 100%; max-height: 300px; object-fit: cover; border-radius: 10px; }
+    .numeroSlide { position: absolute; top: 8px; left: 16px; background: rgba(0,0,0,0.5); color: white; padding: 4px 8px; border-radius: 5px; }
+
+    .hist-p {
+      margin-top: 20px;
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      line-height: 1.6;
+    }
+
+    .relative2, .relative3 {
+      width: 45%;
+      margin: 10px 2%;
+      border-radius: 10px;
+    }
+
+    .search-section {
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .search-box {
+      background: white;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .results {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      width: 180px;
+      background: #fff;
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+
+    .card h4 {
+      margin-top: 8px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<header>MISSÃO ÀFRICA</header>
+
+<nav>
+  <button>INÍCIO</button>
+  <button>MISSÕES</button>
+  <button>ESTRUTURA</button>
+  <button>PROGRAMAS</button>
+  <button>ENSINAMENTOS</button>
+</nav>
+
+<section class="slideshow-container">
+  <div class="slide fade">
+    <div class="numeroSlide">1/5</div>
+    <img src="s1.jpg" class="imgSlide">
+  </div>
+  <div class="slide fade">
+    <div class="numeroSlide">2/5</div>
+    <img src="s2.jpg" class="imgSlide">
+  </div>
+  <div class="slide fade">
+    <div class="numeroSlide">3/5</div>
+    <img src="s3.jpg" class="imgSlide">
+  </div>
+  <div class="slide fade">
+    <div class="numeroSlide">4/5</div>
+    <img src="s4.jpg" class="imgSlide">
+  </div>
+  <div class="slide fade">
+    <div class="numeroSlide">5/5</div>
+    <img src="s5.JPG" class="imgSlide">
+  </div>
+</section>
+
+<section>
+  <h2>NOSSA HISTÓRIA</h2>
+  <p class="hist-p">
+    <span>Missão Àfrica</span> é uma igreja muito linda que se encontra localizada na Cidade de Pemba no Bairro de Cariacó, foi fundada no dia 01 de janeiro de 2018 pelo pastor Adelino Nampuka...
+  </p>
+  <img src="hist3.jpg" class="relative2" alt="historia3">
+  <img src="hist4.JPG" class="relative3" alt="historia4">
+</section>
+
+<section class="search-section">
+
+  <!-- BARRA DE PESQUISA - MISSÕES -->
+  <div class="search-box">
+    <h3>Pesquisar Missões</h3>
+    <input type="text" id="buscaMissoes" placeholder="Digite para pesquisar missões...">
+    <div class="results" id="resultadosMissoes"></div>
+  </div>
+
+  <!-- BARRA DE PESQUISA - PESSOAS -->
+  <div class="search-box">
+    <h3>Pesquisar Pessoas</h3>
+    <input type="text" id="buscaPessoas" placeholder="Digite para pesquisar pessoas...">
+    <div class="results" id="resultadosPessoas"></div>
+  </div>
+
+  <!-- BARRA DE PESQUISA - ENSINAMENTOS -->
+  <div class="search-box">
+    <h3>Pesquisar Ensinamentos</h3>
+    <input type="text" id="buscaEnsinamentos" placeholder="Digite para pesquisar ensinamentos...">
+    <div class="results" id="resultadosEnsinamentos"></div>
+  </div>
+
+</section>
+
+<script>
+  const missoes = [
+    { nome: "Missão Infantil", imagem: "s1.jpg" },
+    { nome: "Missão Evangelismo", imagem: "s2.jpg" },
+    { nome: "Missão Louvor", imagem: "s3.jpg" },
+  ];
+
+  const pessoas = [
+    { nome: "Pastor Adelino", imagem: "hist3.jpg" },
+    { nome: "Irmã Teresa", imagem: "hist4.JPG" },
+    { nome: "Missionário João", imagem: "s1.jpg" },
+  ];
+
+  const ensinamentos = [
+    { nome: "Oração", imagem: "s2.jpg" },
+    { nome: "Fé em Deus", imagem: "s3.jpg" },
+    { nome: "Amor ao Próximo", imagem: "s4.jpg" },
+  ];
+
+  function filtrar(lista, termo) {
+    return lista.filter(item => item.nome.toLowerCase().includes(termo.toLowerCase()));
+  }
+
+  function renderizar(lista, destino) {
+    destino.innerHTML = "";
+    lista.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <img src="${item.imagem}" alt="${item.nome}">
+        <h4>${item.nome}</h4>
+      `;
+      destino.appendChild(card);
+    });
+  }
+
+  document.getElementById("buscaMissoes").addEventListener("input", e => {
+    const filtrado = filtrar(missoes, e.target.value);
+    renderizar(filtrado, document.getElementById("resultadosMissoes"));
+  });
+
+  document.getElementById("buscaPessoas").addEventListener("input", e => {
+    const filtrado = filtrar(pessoas, e.target.value);
+    renderizar(filtrado, document.getElementById("resultadosPessoas"));
+  });
+
+  document.getElementById("buscaEnsinamentos").addEventListener("input", e => {
+    const filtrado = filtrar(ensinamentos, e.target.value);
+    renderizar(filtrado, document.getElementById("resultadosEnsinamentos"));
+  });
+</script>
+
+</body>
+</html>
