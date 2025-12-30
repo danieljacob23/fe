@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfólio | Desenvolvedor Web & Formador</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f2f4f7;
+    color:#333;
+    line-height:1.6;
+}
+header{
+    background:#0a2540;
+    color:#fff;
+    padding:30px 20px;
+    text-align:center;
+}
+header h1{margin:0;}
+header p{margin:8px 0 15px;}
+nav a{
+    color:#fff;
+    margin:0 10px;
+    text-decoration:none;
+    font-weight:bold;
+}
+section{
+    max-width:1200px;
+    margin:auto;
+    padding:60px 20px;
+}
+.hero{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:40px;
+}
+.hero img{
+    width:100%;
+    border-radius:;
+}
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+.card{
+    background:#fff;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+.card img{
+    width:55px;
+    margin:5px;
+}
+.card h3{
+    margin-top:15px;
+}
+.process ul{
+    padding-left:20px;
+}
+.about{
+    display:flex;
+    flex-wrap:wrap;
+    gap:40px;
+    align-items:center;
+}
+.about img{
+    width:220px;
+    border-radius:12px;
+}
+.contacts{
+    text-align:center;
+}
+footer{
+    background:#0a2540;
+    color:#fff;
+    text-align:center;
+    padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Desenvolvedor Web & Formador - Pemba</h1>
+    <p>Sites • Sistemas • Redes Sociais • Educação</p>
+    <nav>
+        <a href="#servicos">Serviços</a>
+        <a href="#ensino">Ensino</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contactos">Contactos</a>
+    </nav>
+</header>
+
+<!-- INTRODUÇÃO -->
+<section class="hero">
+    <img src="ddaniel.png" alt="Minha Foto">
+    <div>
+        <h2>Transformo ideias em soluções digitais e conhecimento real</h2>
+        <p>
+            Sou desenvolvedor web <strong>Frontend e Full Stack</strong>, especializado na criação de 
+            <strong>sites profissionais</strong>, <strong>sistemas web completos</strong> e 
+            <strong>plataformas digitais personalizadas</strong>, desde projetos simples até soluções avançadas.
+        </p>
+        <p>
+            Além da tecnologia, atuo também como <strong>formador</strong>, ensinando 
+            <strong>Inglês</strong>, <strong>leitura</strong> e <strong>escrita</strong>, ajudando pessoas a 
+            crescerem no conhecimento e na vida profissional.
+        </p>
+    </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+    <h2>Serviços de Desenvolvimento</h2>
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg">
+            <h3>Desenvolvimento de Sites</h3>
+            <p>
+                Criação de sites modernos, rápidos e responsivos, adaptados para telemóveis, tablets e computadores.
+                Desenvolvo sites institucionais, pessoais, portfólios e páginas comerciais.
+            </p>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg">
+            <h3>Sistemas Web</h3>
+            <p>
+                Desenvolvimento de sistemas dinâmicos com autenticação de utilizadores, painéis administrativos,
+                formulários, controlo de dados e bases de dados em SQLite e MySQL.
+            </p>
+        </div>
+
+        <div class="card">
+            <img src="https://img.icons8.com/ios-filled/100/network.png">
+            <h3>Plataformas & Redes Sociais</h3>
+            <p>
+                Criação de plataformas personalizadas e redes sociais próprias, com perfis de utilizadores,
+                publicações, comentários, contadores e estrutura preparada para crescimento futuro.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ENSINO -->
+<section id="ensino">
+    <h2>Ensino & Formação</h2>
+    <div class="cards">
+
+        <div class="card">
+            <img src="english.png">
+            <h3>Curso de Inglês</h3>
+            <p>
+                Ensino de Inglês básico e intermédio, com foco na compreensão, leitura e comunicação.
+                Aulas presenciais e à distância, com método simples e progressivo.
+            </p>
+        </div>
+
+        <div class="card">
+            <img src="https://img.icons8.com/ios-filled/100/book.png">
+            <h3>Leitura & Escrita</h3>
+            <p>
+                Ensino de leitura e escrita para iniciantes (crianças e adultos), com acompanhamento passo a passo,
+                ajudando o aluno a ganhar confiança e autonomia.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- COMO TRABALHO -->
+<section class="process">
+    <h2>Como Eu Trabalho</h2>
+    <ul>
+        <li>Análise clara da ideia ou necessidade</li>
+        <li>Planeamento da melhor estrutura</li>
+        <li>Desenvolvimento organizado e funcional</li>
+        <li>Testes antes da entrega</li>
+        <li>Explicação do funcionamento quando necessário</li>
+    </ul>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="about">
+    <img src="danie.jpg" alt="Minha Foto">
+    <div>
+        <h2>Sobre Mim</h2>
+        <p>
+            Sou apaixonado por tecnologia e educação. Acredito que sistemas bem construídos e ensino claro
+            podem transformar realidades. Trabalho com seriedade, lógica e visão de crescimento.
+        </p>
+        <p><strong>Nome:</strong> Daniel Jacob Daniel</p>
+        <p><strong>Localização:</strong> Pemba – Moçambique</p>
+        <p><strong>Projecto:</strong> <i style="color:blue;">MozWeb Systems</i></p>
+        
+    </div>
+</section>
+
+<!-- CONTACTOS -->
+<section id="contactos" class="contacts">
+    <h2>Contactos</h2>
+    <p>📞 WhatsApp: +258 861226906</p>
+    <p>📧 Email: danieljacobdanield@email.com</p>
+    <p><strong>Tens um projeto ou queres aprender?</strong><br>Fala comigo e vamos construir isso juntos.</p>
+</section>
+
+<footer>
+    <p>© 2025 – Desenvolvedor Web & Formador | Sites • Sistemas • Educação</p>
+</footer>
+
+</body>
+</html>
